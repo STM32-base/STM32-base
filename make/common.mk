@@ -89,6 +89,9 @@ ifneq (,$(or USE_ST_CMSIS, USE_ST_HAL))
     CPPFLAGS += -Wa,--defsym,CALL_ARM_SYSTEM_INIT=1
 endif
 
+# Flags - Assembler Directory Options
+CPPFLAGS += -Wa,-I$(BASE_STARTUP)
+
 # Flags - Linker Options
 # CPPFLAGS += -nostdlib
 CPPFLAGS += -Wl,-L$(BASE_LINKER),-T$(BASE_LINKER)/$(SERIES_FOLDER)/$(DEVICE).ld
